@@ -1,0 +1,30 @@
+clusterName: kind-otel-test
+environment: test
+
+collector:
+  image: m.daocloud.io/docker.io/otel/opentelemetry-collector-contrib
+  tag: "0.143.0"
+  replicas: 2
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+  proxy:
+    enabled: false
+    url: http://172.18.0.2:3128
+    noProxy: localhost,127.0.0.1,.svc,.cluster.local,10.0.0.0/8,192.168.0.0/16
+
+sls:
+  endpoint: https://cn-hangzhou.log.aliyuncs.com
+  project: pt-tracing-kind-test
+  tracesLogstore: pt-tracing-kind-test-traces
+  metricsLogstore: pt-tracing-kind-test-metrics
+  secretName: otel-demo-sls
+
+images:
+  java: otel-demo-java:dev
+  go: otel-demo-go:dev
+  pullPolicy: IfNotPresent

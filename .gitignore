@@ -1,0 +1,7 @@
+.run/
+*.test
+coverage.out
+.DS_Store
+apps/go-demo/go-demo-linux
+apps/java-demo/target/
+apps/java-demo/opentelemetry-javaagent.jar
